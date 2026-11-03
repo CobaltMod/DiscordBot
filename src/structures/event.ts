@@ -2,8 +2,8 @@ import { ClientEvents } from "discord.js";
 import { ExtendedClient } from "./client.js";
 
 export interface EventOptions<K extends keyof ClientEvents> {
-  name: K;
-  once?: boolean;
+  readonly name: K;
+  readonly once?: boolean;
 }
 
 export abstract class Event<K extends keyof ClientEvents = keyof ClientEvents> {

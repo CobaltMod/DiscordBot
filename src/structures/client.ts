@@ -11,31 +11,46 @@ import { Event } from "./event.js";
 import { Command } from "./command.js";
 import { collectFiles } from "../utils/loader.js";
 import { error, warn } from "../utils/logger.js";
+import { SmeeClient } from "../utils/smee.js";
+import { COMMITS_CHANNEL_ID } from "../utils/constants.js";
 
 export interface ExtendedClientOptions {
   botToken: string;
+  githubSecret: string;
+  smeeProxyUrl: string;
+  port: number;
 }
 
 export class ExtendedClient extends Client {
+  private readonly smeeClient: SmeeClient;
+  private readonly botToken: string;
   public readonly commands = new Collection<string, Command>();
 
-  constructor() {
+  constructor(options: ExtendedClientOptions) {
     super({
-      intents: [GatewayIntentBits.Guilds],
+      intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
     });
+
+    this.smeeClient = new SmeeClient({
+      bot: this,
+      source: options.smeeProxyUrl,
+      channelId: COMMITS_CHANNEL_ID,
+      githubSecret: options.githubSecret,
+      port: options.port,
+    });
+
+    this.botToken = options.botToken;
   }
 
-  public async start(options: ExtendedClientOptions): Promise<void> {
-    const token = options.botToken;
-
-    if (token.length === 0) {
+  public async start(): Promise<void> {
+    if (this.botToken.length === 0) {
       warn("discord: bot token not mentioned in .env");
       return;
     }
 
     await this.registerEvents();
     await this.registerCommands();
-    await this.login(token);
+    await this.login(this.botToken);
   }
 
   public async sendMessage(
