@@ -22,10 +22,11 @@ export default class ClientReady extends Event<Events.ClientReady> {
     const memberCount = guild?.memberCount ?? 0;
 
     client.user?.setPresence({
-      status: "online",
+      status: "dnd",
       activities: [
         {
-          name: `Watching ${memberCount} members`,
+          name: "Custom Status",
+          state: `Watching ${memberCount} members`,
           type: ActivityType.Custom,
         },
       ],
