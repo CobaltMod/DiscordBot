@@ -1,0 +1,1 @@
+{"version":3,"file":"event.js","sourceRoot":"","sources":["../../src/structures/event.ts"],"names":[],"mappings":"AAQA,MAAM,OAAgB,KAAK;IACT,IAAI,CAAI;IACR,IAAI,CAAU;IAE9B,YAAY,OAAwB;QAClC,IAAI,CAAC,IAAI,GAAG,OAAO,CAAC,IAAI,CAAC;QACzB,IAAI,CAAC,IAAI,GAAG,OAAO,EAAE,IAAI,IAAI,KAAK,CAAC;IACrC,CAAC;CAGF"}

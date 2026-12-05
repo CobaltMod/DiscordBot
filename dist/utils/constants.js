@@ -1,0 +1,18 @@
+export const GUILD_ID = "1325571365079879774";
+export const CHANNELS = {
+    COMMITS: "1489996651551522816",
+    MODLOGS: "1442896999237030031",
+};
+export const COLORS = {
+    MAIN: 0x1b365d,
+    WARNING: 0xf1c40f,
+    SUCCESS: 0x2ecc71,
+    ERROR: 0xe74c3c,
+};
+export const ROLES = {
+    UPDATES: "1445497401614925914",
+    QOTD: "1445497592573067546",
+    SUPPORT: "1445887485853962300",
+    COMMUNITY: "1416251642185121823",
+};
+//# sourceMappingURL=constants.js.map
