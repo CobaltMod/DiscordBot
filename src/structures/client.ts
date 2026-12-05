@@ -4,6 +4,7 @@ import {
   GatewayIntentBits,
   type ClientEvents,
   MessageCreateOptions,
+  ActivityType,
 } from "discord.js";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,7 +13,7 @@ import { Command } from "./command.js";
 import { collectFiles } from "../utils/loader.js";
 import { error, warn } from "../utils/logger.js";
 import { SmeeClient } from "../utils/smee.js";
-import { COMMITS_CHANNEL_ID } from "../utils/constants.js";
+import { CHANNELS, GUILD_ID } from "../utils/constants.js";
 
 export interface ExtendedClientOptions {
   botToken: string;
@@ -34,7 +35,7 @@ export class ExtendedClient extends Client {
     this.smeeClient = new SmeeClient({
       bot: this,
       source: options.smeeProxyUrl,
-      channelId: COMMITS_CHANNEL_ID,
+      channelId: CHANNELS.COMMITS,
       githubSecret: options.githubSecret,
       port: options.port,
     });
@@ -51,6 +52,22 @@ export class ExtendedClient extends Client {
     await this.registerEvents();
     await this.registerCommands();
     await this.login(this.botToken);
+  }
+
+  public updatePresence() {
+    const guild = this.guilds.cache.get(GUILD_ID);
+    const memberCount = guild?.memberCount ?? 0;
+
+    this.user?.setPresence({
+      status: "dnd",
+      activities: [
+        {
+          name: "Custom Status",
+          state: `Watching ${memberCount} members`,
+          type: ActivityType.Custom,
+        },
+      ],
+    });
   }
 
   public async sendMessage(

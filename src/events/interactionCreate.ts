@@ -1,7 +1,7 @@
 import { Events, Interaction } from "discord.js";
-import { error, warn } from "../utils/logger.js";
-import { Event } from "../structures/event.js";
 import type { ExtendedClient } from "../structures/client.js";
+import { Event } from "../structures/event.js";
+import { error, warn } from "../utils/logger.js";
 
 export default class InteractionCreate extends Event<Events.InteractionCreate> {
   public constructor() {
